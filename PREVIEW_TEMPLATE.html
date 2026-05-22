@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<!--
+  SSW Rules preview template (used by ~/.claude/skills/write-ssw-rule/ in Mode B).
+
+  Substitute these placeholders before writing the file:
+    {{TITLE}}              Rule title (question form, no surrounding quotes)
+    {{SLUG}}               Rule URI slug (kebab-case)
+    {{CATEGORY_NAME}}      Human-readable category name (e.g. "Rules to Better AI-Assisted Development")
+    {{AUTHORS_HTML}}       Comma-separated author names wrapped in <a href="#">...</a>
+    {{LAST_UPDATED_DATE}}  ISO date string (e.g. 2026-05-21)
+    {{LAST_UPDATED_BY}}    Author who last touched it
+    {{BODY_HTML}}          The rule body, MDX components converted to HTML (see SKILL.md mapping)
+    {{LEARN_MORE_HTML}}    The <ul>...</ul> of Learn more bullets (after the *** divider)
+
+  Do not change the CSS unless the user asks. The styling is intentionally chosen to match SSW Rules' real visual identity.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}} - SSW Rules (preview)</title>
+<style>
+  :root {
+    --ssw-red: #cc4141;
+    --ssw-red-dark: #b03a3a;
+    --text: #232323;
+    --text-muted: #6a6a6a;
+    --text-soft: #4a4a4a;
+    --bg: #ffffff;
+    --bg-soft: #f7f7f7;
+    --border: #e3e3e3;
+    --border-strong: #cfcfcf;
+    --code-bg: #f3f3f3;
+    --link: #1071b9;
+    --greybox-bg: #f3f3f3;
+    --greybox-border: #d8d8d8;
+    --info-bg: #eff6fb;
+    --info-border: #5fa9d9;
+    --tips-bg: #f1f8ee;
+    --tips-border: #7ab94b;
+    --warning-bg: #fdf5e7;
+    --warning-border: #e9a83a;
+    --figure-good: #2f8e3a;
+    --figure-bad: #cc4141;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+    font-size: 16px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 32px 28px 80px; }
+
+  .ssw-bar {
+    background: var(--ssw-red);
+    color: #fff;
+    padding: 10px 28px;
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+  }
+  .ssw-bar a { color: #fff; text-decoration: none; opacity: 0.95; }
+  .ssw-bar .crumbs { font-weight: 400; font-size: 13px; opacity: 0.9; }
+
+  .preview-banner {
+    background: #fff8e1;
+    border: 1px solid #e5c46b;
+    color: #6a5a1e;
+    padding: 10px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    margin-bottom: 28px;
+  }
+  .preview-banner strong { color: #4a3e10; }
+
+  h1 {
+    font-size: 30px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+  .rule-meta {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 28px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--border);
+  }
+  .rule-meta a { color: var(--link); text-decoration: none; }
+  .rule-meta a:hover { text-decoration: underline; }
+
+  h2 {
+    font-size: 22px;
+    margin: 40px 0 12px;
+    font-weight: 600;
+    color: #1a1a1a;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  h3 {
+    font-size: 17px;
+    margin: 28px 0 10px;
+    font-weight: 600;
+    color: #1a1a1a;
+  }
+
+  p { margin: 0 0 14px; }
+  a { color: var(--link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  em { color: var(--text-soft); font-style: italic; }
+
+  ul, ol { padding-left: 24px; margin: 0 0 16px; }
+  li { margin-bottom: 6px; }
+
+  code {
+    font-family: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.88em;
+    color: #b8336a;
+    border: 1px solid var(--border);
+  }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-size: 13px;
+    line-height: 1.55;
+    margin: 14px 0 22px;
+  }
+  pre code {
+    background: none; border: none; padding: 0;
+    color: var(--text); font-size: 13px;
+  }
+
+  .box {
+    border: 1px solid var(--border);
+    border-left-width: 4px;
+    border-radius: 4px;
+    padding: 14px 18px;
+    margin: 18px 0;
+  }
+  .box p:last-child { margin-bottom: 0; }
+  .box code { background: rgba(0,0,0,0.04); }
+
+  .box.info    { background: var(--info-bg);    border-left-color: var(--info-border); }
+  .box.tips    { background: var(--tips-bg);    border-left-color: var(--tips-border); }
+  .box.warning { background: var(--warning-bg); border-left-color: var(--warning-border); }
+  .box.greybox { background: var(--greybox-bg); border-left-color: var(--greybox-border); }
+
+  .box .figure {
+    display: block;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  .box .figure.bad::before  { content: "Figure: BAD - "; color: var(--figure-bad);  font-weight: 600; font-style: normal; }
+  .box .figure.good::before { content: "Figure: GOOD - "; color: var(--figure-good); font-weight: 600; font-style: normal; }
+
+  figure { margin: 18px 0; }
+  figure img { max-width: 100%; border: 1px solid var(--border); border-radius: 4px; }
+  figcaption { font-size: 13px; color: var(--text-muted); font-style: italic; margin-top: 6px; }
+
+  .table-wrap { overflow-x: auto; margin: 16px 0 24px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    border: 1px solid var(--border);
+  }
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    vertical-align: top;
+  }
+  th:last-child, td:last-child { border-right: none; }
+  tr:last-child td { border-bottom: none; }
+  th {
+    background: #f0f0f0;
+    color: #1a1a1a;
+    font-weight: 600;
+    font-size: 13px;
+  }
+  tr:nth-child(even) td { background: #fafafa; }
+  td .reco { color: var(--ssw-red); font-weight: 600; font-size: 11px; letter-spacing: 0.03em; text-transform: uppercase; display: inline-block; margin-left: 4px; }
+
+  hr.divider {
+    border: none;
+    border-top: 1px solid var(--border-strong);
+    margin: 40px 0 24px;
+  }
+
+  .learn-more h3 { margin-top: 8px; }
+  .learn-more ul { padding-left: 22px; }
+  .learn-more li { margin-bottom: 8px; }
+
+  .end-intro {
+    margin: 18px 0 28px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+  }
+  .end-intro::before, .end-intro::after {
+    content: "";
+    display: inline-block;
+    width: 60px;
+    border-top: 1px solid var(--border-strong);
+    vertical-align: middle;
+    margin: 0 12px;
+  }
+
+  footer {
+    margin-top: 64px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+</style>
+</head>
+<body>
+
+<div class="ssw-bar">
+  <a href="#">SSW Rules</a>
+  &nbsp;&nbsp;<span class="crumbs">/ {{CATEGORY_NAME}} / {{TITLE}}</span>
+</div>
+
+<div class="wrap">
+
+  <div class="preview-banner">
+    <strong>Preview only.</strong> Local HTML render of a draft SSW Rule. The real rule would live in <code>SSWConsulting/SSW.Rules.Content</code> at <code>public/uploads/rules/{{SLUG}}/rule.mdx</code>.
+  </div>
+
+  <h1>{{TITLE}}</h1>
+  <div class="rule-meta">
+    Last updated by {{LAST_UPDATED_BY}} on {{LAST_UPDATED_DATE}} &middot;
+    Category: <a href="#">{{CATEGORY_NAME}}</a> &middot;
+    Authors: {{AUTHORS_HTML}}
+  </div>
+
+  {{BODY_HTML}}
+
+  <hr class="divider">
+
+  <div class="learn-more">
+    <h3>Learn more</h3>
+    {{LEARN_MORE_HTML}}
+  </div>
+
+  <footer>
+    Local preview of <code>{{SLUG}}/rule.mdx</code> rendered to mimic SSW Rules page styling. Generated by the <code>/write-ssw-rule</code> skill.
+  </footer>
+</div>
+
+</body>
+</html>
